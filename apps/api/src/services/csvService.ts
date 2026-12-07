@@ -182,6 +182,7 @@ export async function loadCsvIntoUploadsSchema(
 
     await client.query(`DROP TABLE IF EXISTS uploads."${dataset.tableName}"`);
     await client.query(`CREATE TABLE uploads."${dataset.tableName}" (${columnDefs})`);
+    await client.query(`GRANT SELECT ON uploads."${dataset.tableName}" TO talktodata_readonly`);
 
     const colList = dataset.columns.map((c) => `"${c.name}"`).join(", ");
     const batchSize = 200;

@@ -51,8 +51,6 @@ async function main() {
       GRANT USAGE, CREATE ON SCHEMA uploads TO talktodata_app;
       GRANT USAGE ON SCHEMA uploads TO talktodata_readonly;
       GRANT SELECT ON ALL TABLES IN SCHEMA uploads TO talktodata_readonly;
-      ALTER DEFAULT PRIVILEGES FOR ROLE talktodata_app IN SCHEMA uploads
-        GRANT SELECT ON TABLES TO talktodata_readonly;
 
       GRANT USAGE ON SCHEMA app TO talktodata_app;
       GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA app TO talktodata_app;
