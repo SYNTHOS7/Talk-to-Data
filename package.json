@@ -1,0 +1,25 @@
+{
+  "name": "talktodata",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=@talktodata/api run dev",
+    "dev:web": "npm --workspace=@talktodata/web run dev",
+    "build": "npm run build --workspace=@talktodata/guardrails && npm run build --workspace=@talktodata/llm && npm run build --workspace=@talktodata/api && npm run build --workspace=@talktodata/web",
+    "typecheck": "npm run typecheck --workspace=@talktodata/guardrails && npm run typecheck --workspace=@talktodata/llm && npm run typecheck --workspace=@talktodata/api && npm run typecheck --workspace=@talktodata/web",
+    "test": "vitest run",
+    "test:safety": "vitest run packages/guardrails benchmark/safety.test.ts",
+    "eval": "npx tsx benchmark/run-eval.ts",
+    "db:setup": "npm --workspace=@talktodata/api run db:setup",
+    "db:verify": "npm --workspace=@talktodata/api run db:verify"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

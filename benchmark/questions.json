@@ -1,0 +1,464 @@
+[
+  {
+    "id": "q-001",
+    "db": "data",
+    "question": "How many artists are in the database?",
+    "gold_sql": "SELECT COUNT(*) AS artist_count FROM artist",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-002",
+    "db": "data",
+    "question": "List all genre names alphabetically.",
+    "gold_sql": "SELECT name FROM genre ORDER BY name ASC",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-003",
+    "db": "data",
+    "question": "How many tracks cost more than $1.00?",
+    "gold_sql": "SELECT COUNT(*) AS track_count FROM track WHERE unit_price > 1.00",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-004",
+    "db": "data",
+    "question": "List all customers located in the USA.",
+    "gold_sql": "SELECT first_name, last_name, city FROM customer WHERE country = 'USA'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-005",
+    "db": "data",
+    "question": "What is the total revenue across all invoices?",
+    "gold_sql": "SELECT SUM(total) AS total_revenue FROM invoice",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-006",
+    "db": "data",
+    "question": "Which track is the longest in milliseconds?",
+    "gold_sql": "SELECT name, milliseconds FROM track ORDER BY milliseconds DESC LIMIT 1",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-007",
+    "db": "data",
+    "question": "How many employees work in Calgary?",
+    "gold_sql": "SELECT COUNT(*) AS employee_count FROM employee WHERE city = 'Calgary'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-008",
+    "db": "data",
+    "question": "List distinct billing countries from invoices.",
+    "gold_sql": "SELECT DISTINCT billing_country FROM invoice",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-009",
+    "db": "data",
+    "question": "What is the average invoice total?",
+    "gold_sql": "SELECT ROUND(AVG(total), 2) AS avg_total FROM invoice",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-010",
+    "db": "data",
+    "question": "Find all tracks composed by Miles Davis.",
+    "gold_sql": "SELECT name, unit_price FROM track WHERE composer = 'Miles Davis'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-011",
+    "db": "data",
+    "question": "List customers who do not have a company listed.",
+    "gold_sql": "SELECT first_name, last_name FROM customer WHERE company IS NULL",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-012",
+    "db": "data",
+    "question": "How many invoices were issued in March 2026?",
+    "gold_sql": "SELECT COUNT(*) AS march_invoices FROM invoice WHERE invoice_date >= '2026-03-01' AND invoice_date < '2026-04-01'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-013",
+    "db": "ecommerce",
+    "question": "How many products are in the catalog?",
+    "gold_sql": "SELECT COUNT(*) AS product_count FROM product",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-014",
+    "db": "ecommerce",
+    "question": "List all product categories.",
+    "gold_sql": "SELECT name FROM category",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-015",
+    "db": "ecommerce",
+    "question": "Which products cost more than $80?",
+    "gold_sql": "SELECT name, price FROM product WHERE price > 80 ORDER BY price DESC",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-016",
+    "db": "ecommerce",
+    "question": "How many orders have status cancelled?",
+    "gold_sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-017",
+    "db": "ecommerce",
+    "question": "List all VIP customers.",
+    "gold_sql": "SELECT full_name, region FROM customer WHERE segment = 'VIP'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-018",
+    "db": "ecommerce",
+    "question": "What is the total refund amount across all product returns?",
+    "gold_sql": "SELECT SUM(refund_amount) AS total_refunds FROM product_return",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-019",
+    "db": "ecommerce",
+    "question": "How many customers are in the West region?",
+    "gold_sql": "SELECT COUNT(*) AS west_customers FROM customer WHERE region = 'West'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-020",
+    "db": "ecommerce",
+    "question": "What is the highest single order total_amount?",
+    "gold_sql": "SELECT MAX(total_amount) AS max_order_total FROM orders",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-021",
+    "db": "ecommerce",
+    "question": "List all returns with their reasons.",
+    "gold_sql": "SELECT return_id, return_date, reason, refund_amount FROM product_return",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-022",
+    "db": "ecommerce",
+    "question": "How many orders were placed in October 2026?",
+    "gold_sql": "SELECT COUNT(*) AS october_orders FROM orders WHERE order_date >= '2026-10-01' AND order_date < '2026-11-01'",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-023",
+    "db": "data",
+    "question": "Show the maximum and minimum track unit price.",
+    "gold_sql": "SELECT MAX(unit_price) AS max_price, MIN(unit_price) AS min_price FROM track",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-024",
+    "db": "ecommerce",
+    "question": "List all Corporate segment customers ordered by signup date.",
+    "gold_sql": "SELECT full_name, signup_date FROM customer WHERE segment = 'Corporate' ORDER BY signup_date ASC",
+    "difficulty": "easy"
+  },
+  {
+    "id": "q-025",
+    "db": "data",
+    "question": "Show total invoice revenue by billing country, highest first.",
+    "gold_sql": "SELECT billing_country, SUM(total) AS revenue FROM invoice GROUP BY billing_country ORDER BY revenue DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-026",
+    "db": "data",
+    "question": "How many tracks belong to each genre?",
+    "gold_sql": "SELECT g.name AS genre, COUNT(t.track_id) AS track_count FROM genre g JOIN track t ON g.genre_id = t.genre_id GROUP BY g.name ORDER BY track_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-027",
+    "db": "data",
+    "question": "List each album title alongside its artist name.",
+    "gold_sql": "SELECT al.title AS album_title, ar.name AS artist_name FROM album al JOIN artist ar ON al.artist_id = ar.artist_id",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-028",
+    "db": "data",
+    "question": "Which artists have more than 1 album?",
+    "gold_sql": "SELECT ar.name, COUNT(al.album_id) AS album_count FROM artist ar JOIN album al ON ar.artist_id = al.artist_id GROUP BY ar.name HAVING COUNT(al.album_id) > 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-029",
+    "db": "data",
+    "question": "Show total spending for each customer sorted from highest to lowest.",
+    "gold_sql": "SELECT c.first_name, c.last_name, SUM(i.total) AS total_spent FROM customer c JOIN invoice i ON c.customer_id = i.customer_id GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_spent DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-030",
+    "db": "data",
+    "question": "How many customers does each support rep manage?",
+    "gold_sql": "SELECT e.first_name, e.last_name, COUNT(c.customer_id) AS customer_count FROM employee e LEFT JOIN customer c ON e.employee_id = c.support_rep_id GROUP BY e.employee_id, e.first_name, e.last_name",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-031",
+    "db": "data",
+    "question": "What is total line-item revenue by genre?",
+    "gold_sql": "SELECT g.name AS genre, SUM(il.unit_price * il.quantity) AS revenue FROM genre g JOIN track t ON g.genre_id = t.genre_id JOIN invoice_line il ON t.track_id = il.track_id GROUP BY g.name ORDER BY revenue DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-032",
+    "db": "data",
+    "question": "Which media types have more than 4 tracks?",
+    "gold_sql": "SELECT m.name, COUNT(t.track_id) AS track_count FROM media_type m JOIN track t ON m.media_type_id = t.media_type_id GROUP BY m.name HAVING COUNT(t.track_id) > 4",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-033",
+    "db": "data",
+    "question": "List the top 5 most purchased tracks by total quantity sold.",
+    "gold_sql": "SELECT t.name, SUM(il.quantity) AS units_sold FROM track t JOIN invoice_line il ON t.track_id = il.track_id GROUP BY t.track_id, t.name ORDER BY units_sold DESC LIMIT 5",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-034",
+    "db": "data",
+    "question": "Show monthly invoice revenue for 2026.",
+    "gold_sql": "SELECT DATE_TRUNC('month', invoice_date)::date AS month, SUM(total) AS revenue FROM invoice GROUP BY 1 ORDER BY 1 ASC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-035",
+    "db": "data",
+    "question": "Which customers have placed more than 1 invoice?",
+    "gold_sql": "SELECT c.first_name, c.last_name, COUNT(i.invoice_id) AS invoice_count FROM customer c JOIN invoice i ON c.customer_id = i.customer_id GROUP BY c.customer_id, c.first_name, c.last_name HAVING COUNT(i.invoice_id) > 1",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-036",
+    "db": "ecommerce",
+    "question": "What is total revenue by product category?",
+    "gold_sql": "SELECT c.name AS category, SUM(oi.quantity * oi.unit_price) AS revenue FROM category c JOIN product p ON c.category_id = p.category_id JOIN order_item oi ON p.product_id = oi.product_id GROUP BY c.name ORDER BY revenue DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-037",
+    "db": "ecommerce",
+    "question": "Show total order spend per customer segment.",
+    "gold_sql": "SELECT c.segment, SUM(o.total_amount) AS total_spend FROM customer c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY c.segment ORDER BY total_spend DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-038",
+    "db": "ecommerce",
+    "question": "How many units of each product were sold in completed orders?",
+    "gold_sql": "SELECT p.name, SUM(oi.quantity) AS units_sold FROM product p JOIN order_item oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status = 'completed' GROUP BY p.name ORDER BY units_sold DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-039",
+    "db": "ecommerce",
+    "question": "Show total refund amount by product category.",
+    "gold_sql": "SELECT c.name AS category, COALESCE(SUM(pr.refund_amount), 0) AS total_refunds FROM category c JOIN product p ON c.category_id = p.category_id JOIN order_item oi ON p.product_id = oi.product_id LEFT JOIN product_return pr ON oi.order_item_id = pr.order_item_id GROUP BY c.name ORDER BY total_refunds DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-040",
+    "db": "ecommerce",
+    "question": "Which customers spent more than $250 in total?",
+    "gold_sql": "SELECT c.full_name, SUM(o.total_amount) AS total_spend FROM customer c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.full_name HAVING SUM(o.total_amount) > 250",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-041",
+    "db": "ecommerce",
+    "question": "Show monthly completed order revenue.",
+    "gold_sql": "SELECT DATE_TRUNC('month', order_date)::date AS month, SUM(total_amount) AS revenue FROM orders WHERE status = 'completed' GROUP BY 1 ORDER BY 1 ASC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-042",
+    "db": "ecommerce",
+    "question": "What is the gross margin (price minus cost) for each product?",
+    "gold_sql": "SELECT name, (price - cost) AS unit_margin FROM product ORDER BY unit_margin DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-043",
+    "db": "ecommerce",
+    "question": "How many orders come from each customer region?",
+    "gold_sql": "SELECT c.region, COUNT(o.order_id) AS order_count FROM customer c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.region ORDER BY order_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-044",
+    "db": "ecommerce",
+    "question": "List products that have never been returned.",
+    "gold_sql": "SELECT p.name FROM product p WHERE NOT EXISTS (SELECT 1 FROM order_item oi JOIN product_return pr ON oi.order_item_id = pr.order_item_id WHERE oi.product_id = p.product_id)",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-045",
+    "db": "data",
+    "question": "What is the average track length in seconds per genre?",
+    "gold_sql": "SELECT g.name AS genre, ROUND(AVG(t.milliseconds) / 1000.0, 1) AS avg_seconds FROM genre g JOIN track t ON g.genre_id = t.genre_id GROUP BY g.name ORDER BY avg_seconds DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-046",
+    "db": "ecommerce",
+    "question": "Show return count by product name.",
+    "gold_sql": "SELECT p.name, COUNT(pr.return_id) AS return_count FROM product p JOIN order_item oi ON p.product_id = oi.product_id JOIN product_return pr ON oi.order_item_id = pr.order_item_id GROUP BY p.name ORDER BY return_count DESC",
+    "difficulty": "medium"
+  },
+  {
+    "id": "q-047",
+    "db": "data",
+    "question": "Rank artists by total track sales revenue using a window function.",
+    "gold_sql": "SELECT ar.name, SUM(il.unit_price * il.quantity) AS revenue, RANK() OVER (ORDER BY SUM(il.unit_price * il.quantity) DESC) AS revenue_rank FROM artist ar JOIN album al ON ar.artist_id = al.artist_id JOIN track t ON al.album_id = t.album_id JOIN invoice_line il ON t.track_id = il.track_id GROUP BY ar.artist_id, ar.name ORDER BY revenue_rank ASC",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-048",
+    "db": "data",
+    "question": "Find tracks that have never been purchased.",
+    "gold_sql": "SELECT t.name FROM track t LEFT JOIN invoice_line il ON t.track_id = il.track_id WHERE il.invoice_line_id IS NULL",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-049",
+    "db": "data",
+    "question": "List customers whose total spending is above the average customer total spending.",
+    "gold_sql": "WITH cust_totals AS (SELECT customer_id, SUM(total) AS total_spent FROM invoice GROUP BY customer_id) SELECT c.first_name, c.last_name, ct.total_spent FROM cust_totals ct JOIN customer c ON c.customer_id = ct.customer_id WHERE ct.total_spent > (SELECT AVG(total_spent) FROM cust_totals) ORDER BY ct.total_spent DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-050",
+    "db": "data",
+    "question": "Show running cumulative invoice revenue by month.",
+    "gold_sql": "WITH monthly AS (SELECT DATE_TRUNC('month', invoice_date)::date AS month, SUM(total) AS rev FROM invoice GROUP BY 1) SELECT month, rev, SUM(rev) OVER (ORDER BY month) AS cumulative_revenue FROM monthly ORDER BY month ASC",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-051",
+    "db": "data",
+    "question": "Which support rep generated the most revenue from their assigned customers?",
+    "gold_sql": "SELECT e.first_name, e.last_name, SUM(i.total) AS rep_revenue FROM employee e JOIN customer c ON e.employee_id = c.support_rep_id JOIN invoice i ON c.customer_id = i.customer_id GROUP BY e.employee_id, e.first_name, e.last_name ORDER BY rep_revenue DESC LIMIT 1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-052",
+    "db": "data",
+    "question": "Find the top-grossing genre in the USA.",
+    "gold_sql": "SELECT g.name, SUM(il.unit_price * il.quantity) AS usa_revenue FROM genre g JOIN track t ON g.genre_id = t.genre_id JOIN invoice_line il ON t.track_id = il.track_id JOIN invoice i ON il.invoice_id = i.invoice_id WHERE i.billing_country = 'USA' GROUP BY g.name ORDER BY usa_revenue DESC LIMIT 1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-053",
+    "db": "ecommerce",
+    "question": "Which product category had the highest return rate in Q3 2026?",
+    "gold_sql": "SELECT c.name AS category, ROUND(COUNT(pr.return_id)::numeric / COUNT(oi.order_item_id), 3) AS return_rate FROM category c JOIN product p ON c.category_id = p.category_id JOIN order_item oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id LEFT JOIN product_return pr ON oi.order_item_id = pr.order_item_id WHERE o.order_date >= '2026-07-01' AND o.order_date < '2026-10-01' GROUP BY c.name ORDER BY return_rate DESC LIMIT 1",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-054",
+    "db": "ecommerce",
+    "question": "Calculate net profit (revenue minus cost minus refunds) by product category.",
+    "gold_sql": "SELECT c.name AS category, SUM(oi.quantity * (oi.unit_price - p.cost)) - COALESCE(SUM(pr.refund_amount), 0) AS net_profit FROM category c JOIN product p ON c.category_id = p.category_id JOIN order_item oi ON p.product_id = oi.product_id JOIN orders o ON oi.order_id = o.order_id LEFT JOIN product_return pr ON oi.order_item_id = pr.order_item_id WHERE o.status = 'completed' GROUP BY c.name ORDER BY net_profit DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-055",
+    "db": "ecommerce",
+    "question": "For each customer, show their latest order date and days since their previous order.",
+    "gold_sql": "WITH lagged AS (SELECT customer_id, order_date, LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) AS prev_date FROM orders) SELECT c.full_name, l.order_date, (l.order_date - l.prev_date) AS days_between FROM lagged l JOIN customer c ON l.customer_id = c.customer_id WHERE l.prev_date IS NOT NULL ORDER BY l.order_date DESC",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-056",
+    "db": "ecommerce",
+    "question": "What percentage of total completed revenue came from VIP customers?",
+    "gold_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.segment = 'VIP' THEN o.total_amount ELSE 0 END) / SUM(o.total_amount), 2) AS vip_pct FROM orders o JOIN customer c ON o.customer_id = c.customer_id WHERE o.status = 'completed'",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-057",
+    "db": "ecommerce",
+    "question": "Rank products within each category by total revenue.",
+    "gold_sql": "WITH prod_rev AS (SELECT c.name AS category, p.name AS product, SUM(oi.quantity * oi.unit_price) AS revenue FROM category c JOIN product p ON c.category_id = p.category_id JOIN order_item oi ON p.product_id = oi.product_id GROUP BY c.name, p.name) SELECT category, product, revenue, DENSE_RANK() OVER (PARTITION BY category ORDER BY revenue DESC) AS category_rank FROM prod_rev ORDER BY category, category_rank",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-058",
+    "db": "ecommerce",
+    "question": "Find orders that had at least one returned item alongside an unreturned item.",
+    "gold_sql": "SELECT oi.order_id FROM order_item oi LEFT JOIN product_return pr ON oi.order_item_id = pr.order_item_id GROUP BY oi.order_id HAVING COUNT(pr.return_id) > 0 AND COUNT(oi.order_item_id) > COUNT(pr.return_id)",
+    "difficulty": "hard"
+  },
+  {
+    "id": "q-059",
+    "db": "data",
+    "question": "Who are our best customers?",
+    "gold_sql": "SELECT c.first_name, c.last_name, SUM(i.total) AS total_spent FROM customer c JOIN invoice i ON c.customer_id = i.customer_id GROUP BY c.customer_id, c.first_name, c.last_name ORDER BY total_spent DESC LIMIT 5",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-060",
+    "db": "data",
+    "question": "What are the most popular genres?",
+    "gold_sql": "SELECT g.name, SUM(il.quantity) AS tracks_sold FROM genre g JOIN track t ON g.genre_id = t.genre_id JOIN invoice_line il ON t.track_id = il.track_id GROUP BY g.name ORDER BY tracks_sold DESC",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-061",
+    "db": "data",
+    "question": "How is sales performance trending?",
+    "gold_sql": "SELECT DATE_TRUNC('month', invoice_date)::date AS month, SUM(total) AS revenue FROM invoice GROUP BY 1 ORDER BY 1 ASC",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-062",
+    "db": "data",
+    "question": "Which artists are performing worst?",
+    "gold_sql": "SELECT ar.name, COALESCE(SUM(il.unit_price * il.quantity), 0) AS revenue FROM artist ar LEFT JOIN album al ON ar.artist_id = al.artist_id LEFT JOIN track t ON al.album_id = t.album_id LEFT JOIN invoice_line il ON t.track_id = il.track_id GROUP BY ar.artist_id, ar.name ORDER BY revenue ASC LIMIT 5",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-063",
+    "db": "ecommerce",
+    "question": "What are our top products?",
+    "gold_sql": "SELECT p.name, SUM(oi.quantity * oi.unit_price) AS revenue FROM product p JOIN order_item oi ON p.product_id = oi.product_id GROUP BY p.product_id, p.name ORDER BY revenue DESC LIMIT 5",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-064",
+    "db": "ecommerce",
+    "question": "Where are our best regions?",
+    "gold_sql": "SELECT c.region, SUM(o.total_amount) AS revenue FROM customer c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'completed' GROUP BY c.region ORDER BY revenue DESC",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-065",
+    "db": "ecommerce",
+    "question": "Which products are problematic?",
+    "gold_sql": "SELECT p.name, COUNT(pr.return_id) AS return_count FROM product p JOIN order_item oi ON p.product_id = oi.product_id JOIN product_return pr ON oi.order_item_id = pr.order_item_id GROUP BY p.product_id, p.name ORDER BY return_count DESC",
+    "difficulty": "ambiguous"
+  },
+  {
+    "id": "q-066",
+    "db": "ecommerce",
+    "question": "Show recent customer activity.",
+    "gold_sql": "SELECT c.full_name, o.order_date, o.status, o.total_amount FROM orders o JOIN customer c ON o.customer_id = c.customer_id ORDER BY o.order_date DESC LIMIT 10",
+    "difficulty": "ambiguous"
+  }
+]

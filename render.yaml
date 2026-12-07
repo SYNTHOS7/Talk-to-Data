@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: talktodata-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node apps/api/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 4000
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_READONLY_URL
+        sync: false
+      - key: DATABASE_APP_URL
+        sync: false
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
